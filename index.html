@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction to Python</title>
+<meta name="description" content="An undergraduate course in Python programming for humanities and social science students, taught by Zhicong Chen at the School of Journalism and Communication, Nanjing University.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Loaded without holding up the page, for visitors who cannot reach Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Quattrocento+Sans:wght@400;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script>
+// Use the visitor's saved theme before the page is drawn; otherwise follow their system setting
+try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}
+</script>
+<style>
+/* Greyscale design shared with the Social Media Analytics course page */
+:root{color-scheme:light dark;--sans:"Quattrocento Sans","Segoe UI",Helvetica,"PingFang SC","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#ececec);--muted:light-dark(#666666,#9b9b9b);--rule:light-dark(rgba(0,0,0,.13),rgba(255,255,255,.14));--panel:light-dark(#f5f5f5,#1c1c1c);--surface:light-dark(#ffffff,#151515);--dark:light-dark(#111111,#1e1e1e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:63px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{line-height:1.05;letter-spacing:-.025em}
+h2{font-size:clamp(32px,4.25vw,52px);font-weight:400;line-height:1.02;max-width:22ch}
+h3{font-size:20px;font-weight:700;letter-spacing:-.01em}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.line{border-bottom:1px solid var(--rule)}
+.sunk{background:var(--panel)}
+.dark{background:var(--dark);color:#fff}
+.kicker{display:block;margin-bottom:16px;color:var(--muted);font-size:.76rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+.lede{font-size:18px;color:var(--muted);max-width:60ch;margin-top:14px}
+.note{font-size:14px;color:var(--muted);margin-top:32px;max-width:80ch}
+.shead{display:grid;grid-template-columns:minmax(170px,.32fr) minmax(0,1fr);gap:clamp(24px,6vw,90px);align-items:start}
+.shead .kicker{margin-top:14px}
+.shead+*{margin-top:clamp(36px,5vw,56px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:10px 19px;border-radius:999px;border:1px solid var(--rule);background:none;color:var(--ink);font:700 .88rem var(--sans);text-decoration:none;cursor:pointer;transition:transform .15s,background .15s,color .15s}
+.btn:hover{transform:translateY(-2px);background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.solid{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.solid:hover{background:light-dark(#555555,#b5b5b5);border-color:light-dark(#555555,#b5b5b5)}
+.dark .btn{background:#fff;border-color:#fff;color:#111}
+.dark .btn:hover{background:#ccc;border-color:#ccc}
+
+/* sticky top bar */
+.topbar{position:sticky;top:0;z-index:50;padding-inline:max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--rule)}
+nav{display:flex;align-items:center;gap:24px;padding-block:14px;max-width:1240px;margin-inline:auto}
+.brand{font-size:1.4rem;font-weight:700;letter-spacing:-.02em;line-height:1.3;text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:22px;margin-left:auto}
+.links a{flex:none;color:var(--muted);font-weight:700;letter-spacing:.015em;text-decoration:none;white-space:nowrap}
+.links a:hover{color:var(--ink)}
+.switches{display:flex;gap:8px;flex:none}
+.switches button{display:grid;place-items:center;min-width:34px;height:34px;padding:0;border:1px solid var(--rule);border-radius:999px;background:none;color:var(--ink);font:700 13px var(--sans);cursor:pointer;transition:background .15s,color .15s}
+.switches button:hover{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.switches [hidden]{display:none}
+#lang{padding:0 12px}
+#theme svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#theme:not(.isdark) .sun,#theme.isdark .moon{display:none}
+
+/* opening */
+.hero{padding-top:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"t f" "k f";grid-template-rows:auto 1fr;column-gap:48px;padding-top:clamp(24px,4vw,56px)}
+.htitle{grid-area:t}
+.code{display:inline-block;margin-bottom:20px;padding:5px 12px;border:1px solid var(--rule);border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(44px,5.4vw,76px);font-weight:400;letter-spacing:-.03em;line-height:1.02}
+.second{font-size:22px;margin-top:12px}
+.htitle .lede{margin-top:20px;max-width:40ch}
+.keys{grid-area:k;align-self:end}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin:32px 0 28px;padding-top:20px;border-top:1px solid var(--rule)}
+.facts dt{font-size:14px;color:var(--muted)}
+.facts dd{font-weight:700}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.figwrap{grid-area:f;display:flex;flex-direction:column}
+#walk{display:block;width:calc(100% + max(5vw,16px));height:clamp(300px,31vw,430px)}
+.cell{margin-top:12px;border:1px solid var(--rule);border-radius:14px;background:var(--surface);overflow:hidden}
+.cell pre{margin:0;padding:18px 20px;overflow-x:auto;font:13.5px/1.6 var(--mono)}
+pre i{font-style:normal;color:var(--muted)}
+.runrow{display:flex;align-items:center;gap:16px;margin-top:14px}
+.runrow p{font-size:14px;line-height:1.5;color:var(--muted)}
+#run{flex:none}
+#run::before{content:"";border:5px solid transparent;border-left:9px solid;border-right:0}
+
+/* outcomes */
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;position:relative}
+.route::before{content:"";position:absolute;left:0;right:0;top:11px;height:3px;background:var(--ink);border-radius:2px}
+.route>li{position:relative;padding-top:42px}
+.route>li::before{content:"";position:absolute;top:0;left:0;width:25px;height:25px;border-radius:50%;background:var(--bg);border:4px solid var(--ink)}
+.route>li:last-child::before{background:var(--ink)}
+.route h3{font-size:28px;font-weight:400;letter-spacing:-.02em}
+.route p{margin-top:8px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags li{padding:3px 10px;border-radius:999px;border:1px solid var(--rule);background:var(--panel);font-size:13px;font-weight:700}
+
+/* week explorer */
+/* 13 tabs: seven in the first row, six in the second */
+.wtabs{display:grid;grid-template-columns:repeat(42,minmax(0,1fr));gap:8px 0;margin-inline:-4px}
+.wtab{grid-column:span 6;margin-inline:4px;display:grid;align-content:start;gap:4px;padding:14px 15px;text-align:left;border:1px solid var(--rule);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.wtab:nth-child(n+8){grid-column:span 7}
+.wtab:hover{border-color:var(--ink)}
+.wn{font-size:21px;letter-spacing:-.02em;line-height:1.1}
+.ws{font-size:14px;font-weight:700;line-height:1.35;color:var(--muted)}
+.wtab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.wtab[aria-selected=true] .ws{color:var(--bg);opacity:.75}
+.wpanel{margin-top:16px;padding:clamp(22px,3.5vw,44px);background:var(--surface);border:1px solid var(--rule);border-radius:14px}
+.wph{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;padding-bottom:24px;border-bottom:3px solid var(--ink)}
+.wph b{font-size:42px;font-weight:400;letter-spacing:-.03em;line-height:1}
+.wph h3{font-size:clamp(22px,2.4vw,30px);font-weight:400;letter-spacing:-.02em}
+.wpgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);margin-top:28px;min-height:330px}
+.about{font-size:18px}
+.wpgrid .tags{margin-top:12px}
+.wpgrid h4{margin-bottom:6px;font-size:.76rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.wpgrid .try{margin:28px 0 10px}
+.wpgrid pre{margin:0;padding:16px 18px;overflow-x:auto;background:var(--panel);border-radius:10px;font:14px/1.6 var(--mono)}
+.wpgrid pre+pre{margin-top:8px;background:none;border:1px solid var(--rule);color:var(--muted)}
+.rl li{padding:10px 0;border-top:1px solid var(--rule);font-weight:700;line-height:1.35}
+.rl small{display:block;margin-top:3px;font-size:14px;font-weight:400;color:var(--muted)}
+.rl a{text-decoration-color:var(--rule)}
+.rl a:hover{text-decoration-color:currentColor}
+.rl a::after{content:"\00a0\2197";font-weight:400;color:var(--muted)}
+
+/* book and tools */
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.two h3{font-size:28px;font-weight:400;letter-spacing:-.02em;margin-bottom:16px}
+.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.panelbox{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:clamp(20px,3vw,32px)}
+
+/* feedback */
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.quote{padding:clamp(20px,2.4vw,28px);background:var(--surface);border:1px solid var(--rule);border-radius:14px}
+.quote figcaption{color:var(--muted);font-size:.76rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+.quote blockquote{margin-top:12px;font-size:18px;line-height:1.5}
+.quote blockquote p::before{content:"“"}
+.quote blockquote p::after{content:"”"}
+.quote:first-child{grid-column:1/-1}
+.quote:first-child blockquote{font-size:clamp(24px,2.8vw,34px);line-height:1.3;letter-spacing:-.015em;max-width:44ch}
+
+/* closing */
+.contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
+.dark .kicker,.contact p{color:rgba(255,255,255,.72)}
+.contact h2{max-width:16ch}
+.contact p{font-size:18px}
+.contact p b{display:block;color:#fff;font-size:30px;font-weight:400;letter-spacing:-.02em}
+.contact .btn{margin-top:20px}
+footer.band{padding-block:26px;font-size:14px;color:rgba(255,255,255,.72);border-top:1px solid rgba(255,255,255,.22)}
+
+/* Chinese version */
+html:lang(zh) [data-only=en],html:not(:lang(zh)) [data-only=zh]{display:none}
+html:lang(zh) body{line-height:1.75}
+html:lang(zh) :is(h1,h2,h3,.brand,.wn){letter-spacing:0}
+html:lang(zh) :is(h1,h2){line-height:1.2}
+html:lang(zh) h1{font-size:clamp(40px,4.7vw,66px)}
+html:lang(zh) h2{max-width:none;font-size:clamp(28px,3.6vw,44px)}
+html:lang(zh) :is(.kicker,.code,figcaption,h4){letter-spacing:.06em}
+html:lang(zh) .quote:first-child blockquote{letter-spacing:0;line-height:1.5}
+
+@media(max-width:1060px){
+  nav{flex-wrap:wrap;gap:8px 18px}
+  .switches{margin-left:auto}
+  .links{order:3;width:100%;margin-left:0;gap:18px;overflow-x:auto;scrollbar-width:none;font-size:15px}
+  html{scroll-padding-top:98px}
+}
+@media(max-width:1000px){
+  .route{grid-template-columns:minmax(0,1fr);gap:0;padding-left:44px}
+  .route::before{left:11px;right:auto;top:0;bottom:0;width:3px;height:auto}
+  .route>li{padding:0 0 28px}
+  .route>li::before{left:-44px}
+  .wtabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .wtab,.wtab:nth-child(n+8){grid-column:auto}
+  .quotes{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:820px){
+  .hgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "f" "k";grid-template-rows:none}
+  .figwrap{margin-top:16px}
+  #walk{width:100%;height:clamp(260px,56vw,400px)}
+  .shead,.wpgrid,.two,.contact{grid-template-columns:minmax(0,1fr)}
+  .wpgrid{min-height:0}
+  .shead{gap:0}
+  .shead .kicker{margin-top:0}
+}
+@media(max-width:600px){
+  .brand{font-size:1.2rem}
+  .wtabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cell pre{font-size:12.5px;padding:14px}
+  .quotes,.kit{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <nav aria-label="Main" data-zh-label="主导航">
+    <a class="brand" href="#top" data-zh="新文科编程基础">Introduction to Python</a>
+    <div class="links">
+      <a href="#learn" data-zh="学习内容">What you’ll learn</a>
+      <a href="#schedule" data-zh="课程安排">Schedule</a>
+      <a href="#reading" data-zh="教材与工具">Book and tools</a>
+      <a href="#feedback" data-zh="学生反馈">Feedback</a>
+      <a href="#contact" data-zh="授课教师">Instructor</a>
+    </div>
+    <div class="switches">
+      <button type="button" id="lang" hidden></button>
+      <button type="button" id="theme" hidden><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+    </div>
+  </nav>
+</div>
+
+<header class="band hero line" id="top">
+  <div class="wrap hgrid">
+    <div class="htitle">
+      <span class="code" data-zh="南京大学 · 2024 年春季">Nanjing University · Spring 2024</span>
+      <h1 data-zh="新文科编程基础">Introduction to Python</h1>
+      <p class="second" data-only="zh" lang="en">Introduction to Python</p>
+      <p class="lede" data-zh="面向人文社科学生的编程课，从第一行代码开始。">Programming for humanities and social science students, starting from the very first line of code.</p>
+    </div>
+    <div class="figwrap">
+      <canvas id="walk" role="img" aria-label="A scatter plot of a random walk in shades of grey, faint at the start and bold at the end" data-zh-label="灰度随机游走散点图，起点颜色淡，终点颜色浓"></canvas>
+      <div class="cell"><pre tabindex="0" aria-label="Python code" data-zh-label="Python 代码">from random import choice
+import matplotlib.pyplot as plt
+
+x, y = [0], [0]  <i data-zh="# 第 3 周：列表"># Week 3: lists</i>
+for step in range(4999):  <i data-zh="# 第 4 周：循环"># Week 4: loops</i>
+    x.append(x[-1] + choice(range(-4, 5)))
+    y.append(y[-1] + choice(range(-4, 5)))
+
+<i data-zh="# 第 14 周：画出路径"># Week 14: draw the path</i>
+plt.scatter(x, y, s=2, c=range(5000), cmap="<span id="cmap">Greys</span>", vmin=-2000)
+plt.axis("equal")
+plt.axis("off")</pre></div>
+      <div class="runrow"><button type="button" class="btn solid" id="run" data-zh="运行">Run</button><p><span id="said" aria-live="polite"></span> <span data-zh="再运行一次，就会得到一张不同的图。">Run it again and you get a different picture.</span></p></div>
+    </div>
+    <div class="keys">
+      <dl class="facts">
+        <div><dt data-zh="时间">When</dt><dd data-zh="2024 年春季学期，16 周">Spring 2024, 16 weeks</dd></div>
+        <div><dt data-zh="对象">Level</dt><dd data-zh="本科生">Undergraduate</dd></div>
+        <div><dt data-zh="形式">Format</dt><dd data-zh="一节课讲解概念，一节课动手实践">One class on concepts, one on practice</dd></div>
+        <div><dt data-zh="考核">Assessment</dt><dd data-zh="平时代码 60%，期末作业 40%">60% code, 40% final project</dd></div>
+      </dl>
+      <div class="cta">
+        <a class="btn solid" href="#schedule" data-zh="查看 16 周安排">See the 16 weeks</a>
+        <a class="btn" href="#feedback" data-zh="学生怎么说">What students say</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="learn">
+  <div class="wrap">
+    <div class="shead"><span class="kicker" data-zh="学习内容">What you’ll learn</span><div>
+      <h2 data-zh="从第一行代码，到自己的数据分析">From your first line of code to your own data analysis</h2>
+      <p class="lede" data-zh="课程兼顾程序设计基础与计算机通识。">The course joins programming basics with a general introduction to computing.</p>
+    </div></div>
+    <ol class="route">
+      <li><h3 data-zh="编写">Write</h3><p data-zh="用变量、列表、字典、条件和循环，告诉计算机该做什么。">Use variables, lists, dictionaries, conditions and loops to tell a computer what to do.</p>
+        <ul class="tags"><li data-zh="列表">Lists</li><li data-zh="字典">Dictionaries</li><li data-zh="循环">Loops</li></ul></li>
+      <li><h3 data-zh="组织">Organise</h3><p data-zh="把写好的代码整理成函数和类，方便反复使用。">Turn working code into functions and classes that you can use again.</p>
+        <ul class="tags"><li data-zh="函数">Functions</li><li data-zh="模块">Modules</li><li data-zh="类">Classes</li></ul></li>
+      <li><h3 data-zh="采集">Collect</h3><p data-zh="从文件和网络 API 获取数据，并处理过程中出现的错误。">Get data from files and web APIs, and handle the errors along the way.</p>
+        <ul class="tags"><li>CSV</li><li>JSON</li><li>GitHub API</li><li>Hacker News API</li></ul></li>
+      <li><h3 data-zh="可视化">Visualise</h3><p data-zh="用 Matplotlib 绘制静态图表，用 Plotly 绘制交互图表。">Draw static charts with Matplotlib and interactive ones with Plotly.</p>
+        <ul class="tags"><li>Matplotlib</li><li>Plotly</li></ul></li>
+      <li><h3 data-zh="发布">Publish</h3><p data-zh="把 Notebook 存放在 GitHub 上，并通过 GitHub Pages 公开展示。">Keep your notebooks on GitHub, and share them with the world on GitHub Pages.</p>
+        <ul class="tags"><li>Jupyter</li><li>GitHub Pages</li></ul></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band sunk" id="schedule">
+  <div class="wrap">
+    <div class="shead"><span class="kicker" data-zh="课程安排">Schedule</span><div>
+      <h2 data-zh="十六周学习 Python，初识计算机科学">Sixteen weeks of Python, and a first look at computer science</h2>
+      <p class="lede" data-zh="每个主题都对应一个计算机专业领域。选择一周，查看学习内容和一段小程序。">Each topic opens onto a field of computer science. Pick a week to see what it covers and try a short program.</p>
+    </div></div>
+    <div>
+      <div class="wtabs" id="tabs" role="tablist" aria-label="Weeks" data-zh-label="周次"></div>
+      <section class="wpanel" id="panel" role="tabpanel" tabindex="0"></section>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="reading">
+  <div class="wrap">
+    <div class="shead"><span class="kicker" data-zh="教材与工具">Book and tools</span><div>
+      <h2 data-zh="一本教材，一套常用工具">One book, and a kit of everyday tools</h2>
+      <p class="lede" data-only="en"><a href="https://ehmatthes.github.io/pcc_3e/"><cite>Python Crash Course</cite>, 3rd edition</a>, by Eric Matthes. The class uses the Chinese translation by Yuan Guozhong, published by Posts &amp; Telecom Press.</p>
+      <p class="lede" data-only="zh" lang="zh-Hans">教材为《Python 编程：从入门到实践（第三版）》，<span style="white-space:nowrap">埃里克·马瑟斯</span>著，袁国忠译，人民邮电出版社出版。配套资源见<a href="https://ehmatthes.github.io/pcc_3e/">英文版网站</a>。</p>
+    </div></div>
+    <div class="two">
+      <div>
+        <h3 data-zh="工具">Tools</h3>
+        <ul class="rl kit">
+          <li><a href="https://www.python.org/">Python 3</a><small data-zh="编程语言本身">The language itself</small></li>
+          <li><a href="https://www.anaconda.com/download">Anaconda</a><small data-zh="一次安装，全部配齐">Everything in one installer</small></li>
+          <li><a href="https://jupyter.org/">Jupyter Notebook</a><small data-zh="代码、结果和笔记放在一起">Code, results and notes in one place</small></li>
+          <li><a href="https://pages.github.com/">GitHub Pages</a><small data-zh="免费展示你的 Notebook">A free home for your notebooks</small></li>
+          <li><a href="https://matplotlib.org/">Matplotlib</a><small data-zh="静态图表">Static charts</small></li>
+          <li><a href="https://plotly.com/python/">Plotly</a><small data-zh="交互图表">Interactive charts</small></li>
+          <li><a href="https://pandas.pydata.org/docs/">pandas</a><small data-zh="处理数据表格">Tables of data</small></li>
+        </ul>
+      </div>
+      <div class="panelbox">
+        <h3 data-zh="寻求帮助">Places to find help</h3>
+        <ul class="rl">
+          <li><a href="https://docs.python.org/3/" data-zh="Python 官方文档">Python documentation</a><small data-zh="官方参考资料">The official reference</small></li>
+          <li><a href="https://stackoverflow.com/questions/tagged/python">Stack Overflow</a><small data-zh="程序员问答社区">Questions and answers from programmers</small></li>
+          <li><a href="https://www.csdn.net/">CSDN</a><small data-zh="中文开发者社区">A Chinese community for developers</small></li>
+          <li><a href="https://chatgpt.com/">ChatGPT</a><small data-zh="请它解释报错信息">Ask it to explain an error message</small></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sunk" id="feedback">
+  <div class="wrap">
+    <div class="shead"><span class="kicker" data-zh="学生反馈">Student feedback</span><div>
+      <h2 data-zh="学生怎么说">What students say</h2>
+    </div></div>
+    <div class="quotes">
+      <figure class="quote"><figcaption data-zh="不再畏惧">No longer afraid</figcaption><blockquote><p data-only="en">Most importantly, my view of computer languages has changed. Before this term they felt foreign and difficult. Now I no longer fear them, but try to understand and use them.</p><p data-only="zh" lang="zh-Hans">最重要的是对计算机语言这个学期前觉得很陌生而又困难的课程有了改观，不再畏惧它而是尝试理解并使用它。</p></blockquote></figure>
+      <figure class="quote"><figcaption data-zh="从零开始">From zero</figcaption><blockquote><p data-only="en">I used to know nothing at all about programming. Now I can write some simple code and make some simple visualisations, which helps with other parts of my major.</p><p data-only="zh" lang="zh-Hans">以前对编程完全不了解，现在可以敲一些简单的代码，做一些简单的可视化，对专业课别的内容有一定帮助。</p></blockquote></figure>
+      <figure class="quote"><figcaption data-zh="循序渐进">Step by step</figcaption><blockquote><p data-only="en">From the first ‘Hello, World!’ to loops, conditions and functions, every step let me feel the charm of programming.</p><p data-only="zh" lang="zh-Hans">从最初的“Hello, World!”到后来的循环、条件判断、函数定义，每一步都让我感受到了编程的魅力所在。</p></blockquote></figure>
+      <figure class="quote"><figcaption data-zh="有底气">Confidence</figcaption><blockquote><p data-only="en">I’ve made it into the world of Python, and I can say with confidence that I know a little of it.</p><p data-only="zh" lang="zh-Hans">得以进入到python的世界，有底气说自己会一点python了</p></blockquote></figure>
+      <figure class="quote"><figcaption data-zh="找到错误">Finding the bug</figcaption><blockquote><p data-only="en">Every small mistake can stop the whole program and bring up a distressing red message. But the moment you find the error, after going line by line and looking things up, is a real joy.</p><p data-only="zh" lang="zh-Hans">每一个小错误都可能导致整个程序无法运行，出现令人苦恼的红色提示，但通过逐行分析与查找资料，发现错误的那刻却又格外欣喜。</p></blockquote></figure>
+      <figure class="quote"><figcaption data-zh="新的思维方式">A new way of thinking</figcaption><blockquote><p data-only="en">I got to know a certain way of thinking in code. As a humanities student, this has helped me a lot in making my habits of mind more flexible and adaptable.</p><p data-only="zh" lang="zh-Hans">了解了某种代码思维方式，作为文科生，这对训练自己认知习惯的灵活性和适应性有很大的帮助</p></blockquote></figure>
+      <figure class="quote"><figcaption data-zh="读懂报错">Reading errors</figcaption><blockquote><p data-only="en">When a program reports an error, I can roughly tell where the problem is and which direction to take to fix it.</p><p data-only="zh" lang="zh-Hans">当程序报错的时候能够大致明白是哪里出了问题，应该从哪个方向去改</p></blockquote></figure>
+      <figure class="quote"><figcaption data-zh="不再遥远">Within reach</figcaption><blockquote><p data-only="en">With my humanities background, programming was once a field far out of reach. Through this course I came to use all kinds of powerful libraries, and can do basic data cleaning, analysis and visualisation.</p><p data-only="zh" lang="zh-Hans">对于文科背景的我来说，编程曾经是一个遥不可及的领域，然而通过这门课程，我掌握了各种功能强大的库，能够进行基础的数据清洗、分析和可视化展示。</p></blockquote></figure>
+      <figure class="quote"><figcaption data-zh="技术社区">Community</figcaption><blockquote><p data-only="en">I often turned to technical communities. By joining the discussions, I learned from experience about programmers as a group and how they interact.</p><p data-only="zh" lang="zh-Hans">较频繁地接触了相关的技术社区，通过参与讨论，增进了对程序员群体及其互动特点的经验性了解</p></blockquote></figure>
+      <figure class="quote"><figcaption data-zh="用数据论证">Evidence</figcaption><blockquote><p data-only="en">With data analysis, I can test hypotheses and support arguments scientifically. With visualisation, I can present research findings directly.</p><p data-only="zh" lang="zh-Hans">通过数据分析，我可以科学地验证假设、支持论点；通过可视化展示，我可以直观地呈现研究成果。</p></blockquote></figure>
+      <figure class="quote"><figcaption data-zh="编程去魅">Less mystery</figcaption><blockquote><p data-only="en">Programming, a field I didn’t know well before, has also lost some of its mystique.</p><p data-only="zh" lang="zh-Hans">对以前不甚熟悉的编程领域也有所“去魅”</p></blockquote></figure>
+      <figure class="quote"><figcaption data-zh="打下基础">Groundwork</figcaption><blockquote><p data-only="en">If I want to keep learning programming languages in the future, this semester has laid the groundwork.</p><p data-only="zh" lang="zh-Hans">如果日后想要继续学习编程语言的话，这学期的学习为之后打了基础。</p></blockquote></figure>
+      <figure class="quote"><figcaption data-zh="数据思维">Data sense</figcaption><blockquote><p data-only="en">I have gained a certain way of thinking with data.</p><p data-only="zh" lang="zh-Hans">有了一定的数据思维</p></blockquote></figure>
+    </div>
+    <p class="note" data-zh="摘自六位学生在 2024 年 8 月提交的课程反馈，匿名分享。部分学生的反馈摘录了不止一处。">Excerpts from course feedback given by six students in August 2024, translated from Chinese and shared anonymously. Some students are quoted more than once.</p>
+  </div>
+</section>
+
+<section class="band dark" id="contact">
+  <div class="wrap contact">
+    <div><span class="kicker" data-zh="授课教师">Instructor</span>
+      <h2 data-zh="人生苦短，我用 Python！">Life is short. Use Python.</h2></div>
+    <div>
+      <p><b data-zh="陈志聪">Zhicong Chen</b><span data-zh="南京大学新闻传播学院">School of Journalism and Communication, Nanjing University</span></p>
+      <a class="btn" href="https://zhicongchen.github.io/" data-zh="访问教师主页">Visit the instructor’s website</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band dark"><div class="wrap"><span data-zh="新文科编程基础，南京大学，2024 年春季学期">Introduction to Python, Nanjing University, Spring 2024</span></div></footer>
+
+<script>
+{
+const root=document.documentElement,$=id=>document.getElementById(id);
+let zh=false; // true while the page is in Chinese
+const say=pair=>pair[zh?1:0];
+const redraw=[]; // text drawn by script, written again when the language changes
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+// The 16-week calendar. Text is [English, Chinese]; "book" lists the textbook sections covered.
+const F={intro:['Course introduction','课程简介'],data:['Data structures and algorithms','数据结构与算法设计'],proc:['Procedural programming','面向过程程序设计'],obj:['Object-oriented programming','面向对象程序设计'],os:['Operating systems','操作系统'],db:['Databases','数据库基础'],net:['Network programming','网络编程基础']};
+const weeks=[
+  {n:'1',ch:1,f:F.intro,tab:['Getting started','起步'],title:['Getting started','起步'],about:['Set up Python and Jupyter, and say hello to the world.','安装 Python 和 Jupyter，向世界问好。'],
+   book:[['The programming environment','编程环境简介'],['Installing Python and an editor','安装 Python 和编辑器'],['Hello World!','Hello World！'],['Fixing installation problems','排除安装问题'],['Running programs from a terminal','从终端运行 Python 程序']]},
+  {n:'2',ch:2,f:F.data,tab:['Variables','变量'],title:['Variables and simple data types','变量和简单的数据类型'],about:['Store text and numbers, and give them clear names.','存储文本和数字，并给它们起清楚的名字。'],
+   book:[['What happens when code runs','运行解释'],['Variables','变量'],['Strings','字符串'],['Numbers','数'],['Comments','注释'],['The Zen of Python','Python 之禅']]},
+  {n:'3',ch:3,f:F.data,tab:['Lists','列表'],title:['Introducing lists','列表简介'],about:['Keep many things in order, then add, change, remove and sort them.','按顺序存放多个元素，并添加、修改、删除和排序。'],
+   book:[['What a list is','列表是什么'],['Changing, adding and removing items','修改、添加和删除元素'],['Organising a list','管理列表'],['Avoiding index errors','避免索引错误']]},
+  {n:'4',ch:4,f:F.data,tab:['Loops','循环'],title:['Working with lists','操作列表'],about:['Do the same thing to every item with a loop.','用循环对每个元素执行相同的操作。'],
+   book:[['Looping through a whole list','遍历整个列表'],['Avoiding indentation errors','避免缩进错误'],['Making lists of numbers','创建数值列表'],['Using part of a list','使用列表的一部分'],['Tuples','元组'],['Formatting your code','设置代码格式']]},
+  {n:'5',ch:5,f:F.data,tab:['Conditions','条件判断'],title:['If statements','if 语句'],about:['Test a condition, and decide what happens next.','检查条件，再决定接下来做什么。'],
+   book:[['A simple example','一个简单的示例'],['Conditional tests','条件测试'],['If statements','if 语句'],['Using if statements with lists','使用 if 语句处理列表'],['Formatting if statements','设置 if 语句的格式']]},
+  {n:'6',ch:6,f:F.data,tab:['Dictionaries','字典'],title:['Dictionaries','字典'],about:['Connect each piece of information to a name you can look up.','给每条信息一个名字，方便随时查找。'],
+   book:[['A simple dictionary','一个简单的字典'],['Using dictionaries','使用字典'],['Looping through a dictionary','遍历字典'],['Nesting','嵌套']]},
+  {n:'7',ch:7,f:F.data,tab:['User input','用户输入'],title:['User input and while loops','用户输入和 while 循环'],about:['Ask a question, and keep going until it is time to stop.','向用户提问，让程序一直运行到该停的时候。'],
+   book:[['How input() works','input() 函数的工作原理'],['Introducing while loops','while 循环简介'],['Using while loops with lists and dictionaries','使用 while 循环处理列表和字典']]},
+  {n:'8–9',ch:8,f:F.proc,tab:['Functions','函数'],title:['Functions','函数'],about:['Give a block of code a name, pass it information and store it in a module.','给一段代码起名字，向它传递信息，并存进模块。'],
+   book:[['Defining a function','定义函数'],['Passing arguments','传递实参'],['Return values','返回值'],['Passing a list','传递列表'],['Passing any number of arguments','传递任意数量的实参'],['Storing functions in modules','将函数存储在模块中'],['Styling functions','函数编写指南']]},
+  {n:'10–11',ch:9,f:F.obj,tab:['Classes','类'],title:['Classes','类'],about:['Model things in the world as objects, and build new classes on old ones.','用对象描述现实中的事物，并在已有的类上构建新的类。'],
+   book:[['Creating and using a class','创建和使用类'],['Working with classes and instances','使用类和实例'],['Inheritance','继承'],['Importing classes','导入类'],['The Python standard library','Python 标准库'],['Styling classes','类的编程风格']]},
+  {n:'12–13',ch:10,f:F.os,tab:['Files','文件'],title:['Files and exceptions','文件和异常'],about:['Read and write files, save data as JSON, and recover from errors.','读写文件，用 JSON 保存数据，并妥善处理错误。'],
+   book:[['Reading from a file','读取文件'],['Writing to a file','写入文件'],['Exceptions','异常'],['Storing data','存储数据']]},
+  {n:'14',ch:15,f:F.db,tab:['Generating data','生成数据'],title:['Generating data','生成数据'],about:['Plot lines, random walks and rolling dice with Matplotlib and Plotly.','用 Matplotlib 和 Plotly 绘制折线图、随机游走和掷骰子的结果。'],
+   book:[['Installing Matplotlib','安装 Matplotlib'],['A simple line graph','绘制简单的折线图'],['Random walks','随机游走'],['Rolling dice with Plotly','使用 Plotly 模拟掷骰子']]},
+  {n:'15',ch:16,f:F.db,tab:['Downloading data','下载数据'],title:['Downloading data','下载数据'],about:['Turn CSV files into charts, and earthquake records into a world map.','把 CSV 文件变成图表，把地震记录变成世界地图。'],
+   book:[['The CSV file format','CSV 文件格式'],['Mapping global earthquakes with GeoJSON','制作全球地震散点图：GeoJSON']]},
+  {n:'16',ch:17,f:F.net,tab:['APIs','API'],title:['Working with APIs','使用 API'],about:['Request live data from GitHub and Hacker News.','从 GitHub 和 Hacker News 获取实时数据。'],
+   book:[['Using an API','使用 API'],['Visualising repositories with Plotly','使用 Plotly 可视化仓库'],['The Hacker News API','Hacker News API']]}
+];
+// A short program for each week, and what it prints
+const programs={
+ "1": [
+  "print(\"Hello Python world!\")",
+  "Hello Python world!"
+ ],
+ "2": [
+  "name = \"ada lovelace\"\nprint(name.title())",
+  "Ada Lovelace"
+ ],
+ "3": [
+  "bicycles = ['trek', 'redline']\nbicycles.append('giant')\nprint(bicycles[-1])",
+  "giant"
+ ],
+ "4": [
+  "magicians = ['alice', 'david', 'carolina']\nfor magician in magicians:\n    print(magician.title())",
+  "Alice\nDavid\nCarolina"
+ ],
+ "5": [
+  "cars = ['audi', 'bmw']\nfor car in cars:\n    if car == 'bmw':\n        print(car.upper())\n    else:\n        print(car.title())",
+  "Audi\nBMW"
+ ],
+ "6": [
+  "alien_0 = {'color': 'green', 'points': 5}\nprint(alien_0['color'])\nprint(alien_0['points'])",
+  "green\n5"
+ ],
+ "7": [
+  "current_number = 1\nwhile current_number <= 3:\n    print(current_number)\n    current_number += 1",
+  "1\n2\n3"
+ ],
+ "8–9": [
+  "def greet_user(name):\n    return f\"Hello, {name.title()}!\"\n\nprint(greet_user('jesse'))",
+  "Hello, Jesse!"
+ ],
+ "10–11": [
+  "class Dog:\n    def __init__(self, name):\n        self.name = name\n\n    def sit(self):\n        return f\"{self.name} is now sitting.\"\n\nmy_dog = Dog('Willie')\nprint(my_dog.sit())",
+  "Willie is now sitting."
+ ],
+ "12–13": [
+  "from pathlib import Path\n\npath = Path('missing.txt')\ntry:\n    print(path.read_text())\nexcept FileNotFoundError:\n    print(f\"Sorry, {path} does not exist.\")",
+  "Sorry, missing.txt does not exist."
+ ],
+ "14": [
+  "from random import randint\n\nrolls = [randint(1, 6) for roll in range(1000)]\nprint(min(rolls), max(rolls))",
+  "1 6"
+ ],
+ "15": [
+  "import csv\n\nlines = ['day,high', 'Mon,21', 'Tue,24']\nreader = csv.reader(lines)\nheader = next(reader)\nprint(header)",
+  "['day', 'high']"
+ ],
+ "16": [
+  "import requests\n\nurl = 'https://api.github.com/users/python'\nr = requests.get(url)\nprint(r.status_code)",
+  "200"
+ ]
+};
+
+const tabs=$('tabs'),panel=$('panel');
+let open=0;
+const week=n=>zh?`第 ${n} 周`:`Week${n.includes('–')?'s':''} ${n}`;
+function show(i,focus){
+  open=i;
+  [...tabs.children].forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});
+  if(focus)tabs.children[i].focus();
+  const w=weeks[i],[code,out]=programs[w.n];
+  panel.setAttribute('aria-labelledby','tab-'+i);
+  panel.innerHTML=`<div class="wph"><b>${week(w.n)}</b><h3>${say(w.title)}</h3></div>
+<div class="wpgrid"><div><p class="about">${say(w.about)}</p><ul class="tags"><li>${say(w.f)}</li></ul>
+<h4 class="try">${say(['Try it','试一试'])}</h4><pre tabindex="0">${esc(code)}</pre><pre aria-label="${say(['Output','运行结果'])}">${esc(out)}</pre></div>
+<div><h4>${say([`In the book: chapter ${w.ch}`,`教材第 ${w.ch} 章`])}</h4><ul class="rl">${w.book.map(b=>`<li>${say(b)}</li>`).join('')}</ul></div></div>`;
+}
+redraw.push(()=>{
+  tabs.innerHTML=weeks.map((w,i)=>`<button class="wtab" type="button" role="tab" id="tab-${i}" aria-controls="panel"><span class="wn">${week(w.n)}</span><span class="ws">${say(w.tab)}</span></button>`).join('');
+  show(open);
+});
+tabs.addEventListener('click',e=>{const t=e.target.closest('.wtab');if(t)show([...tabs.children].indexOf(t))});
+tabs.addEventListener('keydown',e=>{
+  const last=weeks.length-1,to={ArrowRight:open===last?0:open+1,ArrowLeft:open?open-1:last,Home:0,End:last}[e.key];
+  if(to!==undefined){e.preventDefault();show(to,true)}
+});
+
+// The same random walk as the Python code on the page, in matplotlib's "Greys" ("Greys_r" on a dark page)
+const system=matchMedia('(prefers-color-scheme:dark)');
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':system.matches;
+const N=5000,canvas=$('walk'),pen=canvas.getContext('2d');
+const greys=[255,240,217,189,149,114,81,36,0];
+const shade=i=>{
+  let t=(i+2000)/(N-1+2000);
+  if(isDark())t=1-t;
+  const p=t*8,k=Math.min(Math.floor(p),7),g=Math.round(greys[k]+(greys[k+1]-greys[k])*(p-k));
+  return `rgb(${g},${g},${g})`;
+};
+const step=()=>Math.floor(Math.random()*9)-4;
+let path=[],frame=0,far=0;
+const caption=()=>{
+  $('said').textContent=say([`This walk ended ${far} units from where it began. The path starts faint and ends bold.`,`这次游走的终点距起点 ${far} 个单位，路径由淡到浓。`]);
+};
+redraw.push(caption);
+function walk(){
+  let x=0,y=0;
+  path=Array.from({length:N},(_,i)=>i?[x+=step(),y+=step()]:[0,0]);
+  far=Math.round(Math.hypot(x,y));
+  caption();
+}
+function draw(animate){
+  cancelAnimationFrame(frame);
+  $('cmap').textContent=isDark()?'Greys_r':'Greys';
+  const W=canvas.clientWidth,H=canvas.clientHeight,r=window.devicePixelRatio||1,pad=16;
+  canvas.width=W*r;canvas.height=H*r;
+  pen.scale(r,r);
+  const xs=path.map(p=>p[0]),ys=path.map(p=>p[1]);
+  let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const k=Math.min((W-2*pad)/(x1-x0||1),(H-2*pad)/(y1-y0||1));
+  const ox=(W-k*(x0+x1))/2,oy=(H+k*(y0+y1))/2;
+  let i=0;
+  const upTo=end=>{
+    for(;i<end;i++){
+      pen.fillStyle=shade(i);
+      pen.beginPath();
+      pen.arc(ox+k*path[i][0],oy-k*path[i][1],1.5,0,7);
+      pen.fill();
+    }
+  };
+  if(!animate){upTo(N);return}
+  const tick=()=>{upTo(Math.min(N,i+60));if(i<N)frame=requestAnimationFrame(tick)};
+  tick();
+}
+$('run').addEventListener('click',()=>{
+  walk();
+  draw(!matchMedia('(prefers-reduced-motion:reduce)').matches);
+});
+walk();
+let size='';
+const watch=new ResizeObserver(()=>{
+  const now=canvas.clientWidth+'x'+canvas.clientHeight;
+  if(now!==size){size=now;draw(false)}
+});
+watch.observe(canvas);
+
+// Light and dark theme switch
+const theme=$('theme');
+const label=()=>{
+  theme.classList.toggle('isdark',isDark());
+  theme.title=isDark()?say(['Switch to light theme','切换到浅色模式']):say(['Switch to dark theme','切换到深色模式']);
+  theme.setAttribute('aria-label',theme.title);
+};
+redraw.push(label);
+theme.addEventListener('click',()=>{
+  root.dataset.theme=isDark()?'light':'dark';
+  try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}
+  label();
+  draw(false);
+});
+system.addEventListener('change',()=>{label();draw(false)});
+theme.hidden=false;
+
+// English and Chinese switch
+const lang=$('lang');
+const texts=[...document.querySelectorAll('[data-zh]')].map(e=>({e,en:e.textContent}));
+const labels=[...document.querySelectorAll('[data-zh-label]')].map(e=>({e,en:e.getAttribute('aria-label')}));
+function setLanguage(chinese){
+  zh=chinese;
+  root.lang=zh?'zh-Hans':'en';
+  for(const {e,en} of texts)e.textContent=zh?e.dataset.zh:en;
+  for(const {e,en} of labels)e.setAttribute('aria-label',zh?e.dataset.zhLabel:en);
+  document.title=document.querySelector('h1').textContent;
+  lang.textContent=zh?'EN':'中文';
+  lang.lang=zh?'en':'zh-Hans';
+  lang.title=zh?'Switch to English':'切换到中文';
+  lang.setAttribute('aria-label',lang.title);
+  redraw.forEach(f=>f());
+}
+let saved=null;
+try{saved=localStorage.getItem('lang')}catch(e){}
+setLanguage(saved?saved==='zh':/^zh/i.test(navigator.language)); // saved choice, otherwise the browser's language
+lang.addEventListener('click',()=>{
+  setLanguage(!zh);
+  try{localStorage.setItem('lang',zh?'zh':'en')}catch(e){}
+});
+lang.hidden=false;
+}
+</script>
+</body>
+</html>
